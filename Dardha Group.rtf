@@ -1,0 +1,887 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2761
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 import React, \{ useState, useEffect, useRef \} from 'react';\
+import \{ Menu, X, ArrowRight, Shield, Wrench, Factory, CheckCircle, ChevronRight, Phone, Mail, MapPin, MessageSquare, Send, User, ChevronLeft, Layers, Maximize2, Thermometer, ExternalLink, Leaf, Lock, Droplets, Sun \} from 'lucide-react';\
+\
+/* Dardha Group LLC - Luxury European Fenestration\
+   Design Philosophy: "Silent Luxury" - focusing on slate/charcoal tones, \
+   elegant serif typography, and ample whitespace.\
+*/\
+\
+// --- DATA: Product Catalog ---\
+const PRODUCTS = [\
+  \{\
+    id: 'casements',\
+    title: "Thermal Casements Systems",\
+    shortDesc: "High-performance tilt-and-turn windows for the modern home.",\
+    longDesc: "The classic window, re-engineered for the future. Our Thermal Casement series utilizes advanced thermal break technology to deliver Passive House standard insulation. The tilt-and-turn functionality provides secure ventilation and easy cleaning, wrapped in a sleek, flat-profile aesthetic that complements contemporary facades.",\
+    partners: [\
+      \{ name: "Aluprof", url: "https://aluprof.com/gb/products/aluminium-windows" \},\
+      \{ name: "Aliplast", url: "https://www.aliplast.com/en/producten/ramen" \},\
+      \{ name: "Reynaers", url: "https://www.reynaers.com/products/windows" \},\
+      \{ name: "Cortizo", url: "https://www.cortizo.com/en/sistemas/desplegar/6/hinged-window-and-door-systems-.html" \}\
+    ],\
+    specs: [\
+      \{ label: "Style", value: "Tilt & Turn" \},\
+      \{ label: "Insulation", value: "Passive House Ready" \},\
+      \{ label: "Sound", value: "Up to 48dB Reduction" \},\
+      \{ label: "Material", value: "Thermally Broken Aluminum" \}\
+    ],\
+    // Removed techImg\
+    img: "https://www.aprodoor.com/wp-content/uploads/2025/02/Tilt-and-Turn-Window-in-a-bright-room-with-autumn-view.webp",\
+    detailImg: "https://www.aprodoor.com/wp-content/uploads/2025/02/Tilt-and-Turn-Window-in-a-bright-room-with-autumn-view.webp"\
+  \},\
+  \{\
+    id: 'slimline',\
+    title: "Sliding Door Systems",\
+    shortDesc: "Floor-to-ceiling glass with minimal visible aluminum sightlines.",\
+    longDesc: "Our Slimline Sliding Systems redefine the boundary between interior and exterior. Featuring ultra-thin aluminum profiles that are virtually invisible, these systems offer maximum transparency without compromising structural integrity. Engineered for smooth operation even with massive glass panes, they are the epitome of modern architectural glazing.",\
+    partners: [\
+      \{ name: "Aluprof", url: "https://aluprof.com/gb/products/sliding-doors" \},\
+      \{ name: "Aliplast", url: "https://www.aliplast.com/en/producten/schuiframen-en-vouwwanden" \},\
+      \{ name: "Reynaers", url: "https://www.reynaers.com/products/sliding-folding" \},\
+      \{ name: "Cortizo", url: "https://www.cortizo.com/en/sistemas/desplegar/2/sliding-window-and-door-systems-.html" \}\
+    ],\
+    specs: [\
+      \{ label: "Sightline", value: "20mm Interlock" \},\
+      \{ label: "Max Height", value: "4.5 Meters" \},\
+      \{ label: "Glazing", value: "Triple Pane Available" \},\
+      \{ label: "Thermal", value: "Uw \uc0\u8805  0.8 W/m\'b2K" \}\
+    ],\
+    // Using a reliable placeholder for the uploaded file unless local file is available\
+    img: "https://www.bespokeglazingdesign.co.uk/wp-content/uploads/2024/01/2450.vision2-1.jpg", \
+    detailImg: "https://www.bespokeglazingdesign.co.uk/wp-content/uploads/2024/01/2450.vision2-1.jpg"\
+  \},\
+  \{\
+    id: 'curtain-wall',\
+    title: "Curtain Wall Systems",\
+    shortDesc: "Seamless glass facades for monumental residential and commercial envelopes.",\
+    longDesc: "Redefining the building envelope, our Curtain Wall systems offer a continuous, lightweight facade that maximizes natural light and thermal performance. Designed for high-end residential and commercial applications, these stick-built or unitized systems allow for expansive glass surfaces with minimal structural interference.",\
+    partners: [\
+      \{ name: "Aluprof", url: "https://aluprof.com/gb/products/facades" \},\
+      \{ name: "Aliplast", url: "https://www.aliplast.com/en/producten/gordijngevels" \},\
+      \{ name: "Reynaers", url: "https://www.reynaers.com/products/curtain-walls" \},\
+      \{ name: "Cortizo", url: "https://www.cortizo.com/en/sistemas/desplegar/4/facades.html" \}\
+    ],\
+    specs: [\
+      \{ label: "Face Width", value: "50mm Sightline" \},\
+      \{ label: "Glazing", value: "Up to 60mm Thickness" \},\
+      \{ label: "U-Value", value: "0.7 W/m\'b2K" \},\
+      \{ label: "Type", value: "Stick & Unitized" \}\
+    ],\
+    img: "https://www.reynaers.com/sites/default/files/public/styles/page_header_large/public/inriver/67940_2015%20-%20NL%20-%20Het%20Brouwhuis%20Oisterwijk%20%289%29.webp?h=56d0ca2e&itok=L0rDurd6=80&w=1870&auto=format&fit=crop",\
+    detailImg: "https://www.reynaers.com/sites/default/files/public/styles/page_header_large/public/inriver/67940_2015%20-%20NL%20-%20Het%20Brouwhuis%20Oisterwijk%20%289%29.webp?h=56d0ca2e&itok=L0rDurd6=80&w=1874&auto=format&fit=crop"\
+  \},\
+  \{\
+    id: 'pivot',\
+    title: "Pivot Doors Systems",\
+    shortDesc: "Statement entryways featuring architectural-grade aluminum.",\
+    longDesc: "Make a definitive statement at your threshold. Our Pivot Doors abandon traditional hinges for a vertical axis mechanism, allowing for wider, taller, and heavier panels that swing effortlessly. Clad in premium aluminum or seamlessly integrated with glass, these doors offer a weightless operation that defies their monumental scale.",\
+    partners: [\
+      \{ name: "Aliplast", url: "https://www.aliplast.com/en/producten/deuren" \},\
+      \{ name: "Reynaers", url: "https://www.reynaers.com/products/doors/masterline-8/pivot-door" \}\
+    ],\
+    specs: [\
+      \{ label: "Operation", value: "360\'b0 Axis" \},\
+      \{ label: "Max Width", value: "2.5 Meters" \},\
+      \{ label: "Security", value: "5-Point Locking" \},\
+      \{ label: "Finish", value: "Anodized / Powder Coat" \}\
+    ],\
+    img: "https://www.reynaers.com/sites/default/files/public/styles/product_header/public/inriver/images/99281_MasterLine%208%20XL%20Pivoting%20Doors.webp?h=854a7be2&itok=6-syhUnv",\
+    detailImg: "https://www.reynaers.com/sites/default/files/public/styles/product_header/public/inriver/images/99281_MasterLine%208%20XL%20Pivoting%20Doors.webp?h=854a7be2&itok=6-syhUnv"\
+  \}\
+];\
+\
+// --- UTILITIES ---\
+const FadeInSection = (\{ children, className = "" \}) => \{\
+  const [isVisible, setIsVisible] = useState(false);\
+  const domRef = useRef();\
+\
+  useEffect(() => \{\
+    const observer = new IntersectionObserver(entries => \{\
+      entries.forEach(entry => setIsVisible(entry.isIntersecting));\
+    \});\
+    if (domRef.current) observer.observe(domRef.current);\
+    return () => \{\
+      if (domRef.current) observer.unobserve(domRef.current);\
+    \};\
+  \}, []);\
+\
+  return (\
+    <div\
+      ref=\{domRef\}\
+      className=\{`transition-all duration-1000 ease-out transform $\{\
+        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'\
+      \} $\{className\}`\}\
+    >\
+      \{children\}\
+    </div>\
+  );\
+\};\
+\
+// --- COMPONENTS ---\
+\
+const Navigation = (\{ activeSection, scrollToSection, isScrolled, isDetailPage, onBack, isInfoPage \}) => \{\
+  const [isOpen, setIsOpen] = useState(false);\
+\
+  const navItems = [\
+    \{ id: 'home', label: 'Home' \},\
+    \{ id: 'collection', label: 'The Collection' \},\
+    \{ id: 'services', label: 'Services' \},\
+    \{ id: 'warranty', label: 'Warranty' \},\
+    \{ id: 'contact', label: 'Contact' \}\
+  ];\
+\
+  // Determine if we show the back button or standard logo\
+  const showBackButton = isDetailPage || isInfoPage;\
+\
+  return (\
+    <nav className=\{`fixed w-full z-50 transition-all duration-500 $\{isScrolled || isOpen || showBackButton ? 'bg-stone-950/95 backdrop-blur-md py-4 shadow-lg' : 'bg-transparent py-8'\}`\}>\
+      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center w-full"> \{/* Added w-full here */\}\
+        \{/* Logo / Back Button Logic (PINS to Upper Left) */\}\
+        <div \
+          onClick=\{() => showBackButton ? onBack() : scrollToSection('home')\}\
+          className="cursor-pointer group flex items-center gap-3"\
+        >\
+          \{showBackButton && <ChevronLeft className="text-stone-400 group-hover:text-white transition-colors" />\}\
+          <div>\
+            <h1 className="text-2xl font-serif tracking-widest text-white uppercase border-b border-transparent group-hover:border-stone-500 transition-all">\
+              Dardha Group\
+            </h1>\
+            <p className="text-[0.6rem] tracking-[0.3em] text-stone-400 uppercase mt-1">\
+              Luxury European Fenestration\
+            </p>\
+          </div>\
+        </div>\
+\
+        \{/* Desktop Nav (PINS to Upper Right) */\}\
+        <div className="hidden md:flex space-x-12">\
+          \{navItems.map((item) => (\
+            <button\
+              key=\{item.id\}\
+              onClick=\{() => scrollToSection(item.id)\}\
+              className=\{`text-sm tracking-widest uppercase transition-colors duration-300 $\{activeSection === item.id && !showBackButton ? 'text-white border-b border-white pb-1' : 'text-stone-400 hover:text-white hover:border-b hover:border-white pb-1'\}`\}\
+            >\
+              \{item.label\}\
+            </button>\
+          ))\}\
+        </div>\
+\
+        \{/* Mobile Menu Toggle (PINS to Upper Right) */\}\
+        <button className="md:hidden text-white" onClick=\{() => setIsOpen(!isOpen)\}>\
+          \{isOpen ? <X size=\{24\} /> : <Menu size=\{24\} />\}\
+        </button>\
+      </div>\
+\
+      \{/* Mobile Nav Overlay */\}\
+      \{isOpen && (\
+        <div className="md:hidden absolute top-full left-0 w-full bg-stone-950 border-t border-stone-800 flex flex-col items-center py-10 space-y-8 animate-in slide-in-from-top-5 shadow-2xl">\
+          \{navItems.map((item) => (\
+            <button\
+              key=\{item.id\}\
+              onClick=\{() => \{\
+                scrollToSection(item.id);\
+                setIsOpen(false);\
+              \}\}\
+              className="text-lg font-serif text-white tracking-widest uppercase"\
+            >\
+              \{item.label\}\
+            </button>\
+          ))\}\
+        </div>\
+      )\}\
+    </nav>\
+  );\
+\};\
+\
+\
+// --- ALUMINUM BENEFITS SUMMARY COMPONENT ---\
+const AluminumBenefitSummary = () => \{\
+    const benefits = [\
+        \{ icon: <Layers size=\{24\} className="text-stone-400" />, title: "Minimal Sightlines", desc: "Allows maximum glass area for superior light and unobstructed views." \},\
+        \{ icon: <Thermometer size=\{24\} className="text-stone-400" />, title: "Superior Insulation", desc: "Advanced thermal breaks and multi-chamber profiles drastically cut heat loss." \},\
+        \{ icon: <Shield size=\{24\} className="text-stone-400" />, title: "Extreme Durability", desc: "Resists corrosion, rust, and warping, enduring harsh weather longer than wood or PVC." \},\
+        \{ icon: <Lock size=\{24\} className="text-stone-400" />, title: "Structural Strength", desc: "Supports massive glass panes and integrates advanced multi-point locking security." \},\
+        \{ icon: <Leaf size=\{24\} className="text-stone-400" />, title: "100% Recyclable", desc: "The material is infinitely recyclable using minimal energy, promoting sustainability." \},\
+        \{ icon: <Droplets size=\{24\} className="text-stone-400" />, title: "Zero Maintenance", desc: "Requires no painting, staining, or sealing\'97just simple soap and water cleaning." \},\
+    ];\
+\
+    return (\
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pt-16 border-t border-stone-800">\
+            \{benefits.map((b, i) => (\
+                <div key=\{i\} className="flex items-start space-x-4">\
+                    <div className="flex-shrink-0 pt-1">\
+                        \{b.icon\}\
+                    </div>\
+                    <div>\
+                        <h4 className="text-lg font-serif text-white mb-1">\{b.title\}</h4>\
+                        <p className="text-sm text-stone-400">\{b.desc\}</p>\
+                    </div>\
+                </div>\
+            ))\}\
+        </div>\
+    );\
+\};\
+// ------------------------------------------\
+\
+const WhyAluminumPage = (\{ onBack, onInquire \}) => \{\
+  useEffect(() => \{\
+    window.scrollTo(0, 0);\
+  \}, []);\
+\
+  return (\
+    <div className="min-h-screen bg-stone-950 animate-in fade-in slide-in-from-bottom-8 duration-500 pt-28 pb-20 px-6">\
+      <div className="max-w-4xl mx-auto">\
+        <h1 className="text-4xl md:text-6xl font-serif text-white mb-8 leading-tight">\
+          Why Choose <span className="text-stone-400 italic">Aluminum?</span>\
+        </h1>\
+        \
+        <div className="h-0.5 w-24 bg-white mb-12"></div>\
+        \
+        \{/* The main prose content block starts here */\}\
+        <div className="prose prose-invert max-w-none space-y-16 text-stone-300 font-light text-lg leading-relaxed">\
+          \
+          \{/* 1. The introductory context section (Rewritten) */\}\
+          <section>\
+            <h2 className="text-3xl font-serif text-white mb-4">The Case for High-Performance Systems</h2>\
+            <p className="text-xl leading-relaxed">\
+              When specifying architectural fenestration, the material choice dictates longevity, efficiency, and aesthetics. Standard materials cannot compete with the **superior thermal performance and uncompromising strength** of modern aluminum. Our systems are engineered to eliminate the drawbacks of traditional wood and PVC\'97offering maximum glass area, minimal maintenance, and a lifespan that ensures a true long-term investment.\
+            </p>\
+          </section>\
+\
+          \{/* === ILLUSTRATIVE SUMMARY === */\}\
+          <AluminumBenefitSummary />\
+          \{/* ======================================== */\}\
+\
+\
+          \{/* Removed Detailed Sections Below */\}\
+           <div className="pt-8 border-t border-stone-800 flex flex-col md:flex-row gap-6">\
+              <button \
+                onClick=\{onInquire\}\
+                className="bg-white text-stone-950 px-8 py-4 uppercase tracking-widest text-xs font-bold hover:bg-stone-200 transition-colors"\
+              >\
+                Discuss Your Project\
+              </button>\
+              <button \
+                onClick=\{onBack\}\
+                className="border border-stone-700 text-stone-400 px-8 py-4 uppercase tracking-widest text-xs font-bold hover:border-white hover:text-white transition-colors"\
+              >\
+                Return to Home\
+              </button>\
+           </div>\
+        </div>\
+      </div>\
+    </div>\
+  );\
+\};\
+\
+const ProductPage = (\{ product, onBack, onInquire \}) => \{\
+  useEffect(() => \{\
+    window.scrollTo(0, 0);\
+  \}, []);\
+\
+  return (\
+    <div className="min-h-screen bg-stone-950 animate-in fade-in slide-in-from-bottom-8 duration-500">\
+      \{/* Product Hero */\}\
+      <div className="relative h-[60vh] w-full overflow-hidden">\
+        <div className="absolute inset-0 bg-black/40 z-10" />\
+        <img \
+          src=\{product.detailImg || product.img\} \
+          alt=\{product.title\}\
+          className="w-full h-full object-cover" \
+        />\
+        <div className="absolute inset-0 z-20 flex items-center justify-center">\
+           <div className="text-center">\
+              <p className="text-stone-300 tracking-[0.4em] uppercase text-xs mb-4">The Collection</p>\
+              <h1 className="text-5xl md:text-7xl font-serif text-white">\{product.title\}</h1>\
+           </div>\
+        </div>\
+      </div>\
+\
+      <div className="max-w-7xl mx-auto px-6 py-24">\
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-16">\
+           \
+          \{/* Description */\}\
+          <div>\
+            <h3 className="text-2xl text-white font-serif mb-6">Overview</h3>\
+            <p className="text-stone-400 leading-relaxed text-lg font-light mb-8">\
+              \{product.longDesc\}\
+            </p>\
+            \
+            \{/* Manufacturer Links Section */\}\
+            \{product.partners && (\
+              <div className="mb-10">\
+                <h4 className="text-xs uppercase tracking-widest text-stone-500 mb-4 font-bold">Available Systems</h4>\
+                <div className="flex flex-wrap gap-x-6 gap-y-3">\
+                  \{product.partners.map((partner, index) => (\
+                    <a \
+                      key=\{index\}\
+                      href=\{partner.url\}\
+                      target="_blank"\
+                      rel="noreferrer"\
+                      className="group flex items-center gap-1 text-stone-300 hover:text-white transition-colors border-b border-stone-800 hover:border-white pb-0.5"\
+                    >\
+                      <span className="font-serif italic">\{partner.name\}</span>\
+                      <ExternalLink size=\{12\} className="opacity-0 group-hover:opacity-100 transition-opacity" />\
+                    </a>\
+                  ))\}\
+                </div>\
+              </div>\
+            )\}\
+\
+            <div className="flex gap-4">\
+              <button \
+                onClick=\{onInquire\}\
+                className="bg-white text-stone-950 px-8 py-3 uppercase tracking-widest text-xs font-bold hover:bg-stone-200 transition-colors"\
+              >\
+                Request Quote\
+              </button>\
+              <button \
+                onClick=\{onBack\}\
+                className="border border-stone-700 text-stone-400 px-8 py-3 uppercase tracking-widest text-xs font-bold hover:border-white hover:text-white transition-colors"\
+              >\
+                Back to Collection\
+              </button>\
+            </div>\
+          </div>\
+\
+          \{/* Specs */\}\
+          <div className="bg-stone-900 p-8 border border-stone-800 h-fit">\
+            <h3 className="text-xl text-white font-serif mb-6 flex items-center gap-2">\
+              <Maximize2 size=\{18\} className="text-stone-500"/> Specifications\
+            </h3>\
+            <div className="space-y-6">\
+              \{product.specs.map((spec, i) => (\
+                <div key=\{i\} className="flex justify-between items-center border-b border-stone-800 pb-4">\
+                  <span className="text-stone-500 text-sm uppercase tracking-wider">\{spec.label\}</span>\
+                  <span className="text-white font-medium">\{spec.value\}</span>\
+                </div>\
+              ))\}\
+            </div>\
+\
+            \{/* Technical Image Section (Conditionally Rendered - Now only renders if techImg exists) */\}\
+            \{product.techImg && (\
+              <div className="mt-8 pt-8 border-t border-stone-800">\
+                <p className="text-stone-500 text-xs uppercase tracking-widest mb-4">Profile Detail</p>\
+                <div className="bg-white/5 p-4 rounded-sm border border-stone-800 flex justify-center">\
+                    <img \
+                        src=\{product.techImg\} \
+                        alt=\{`$\{product.title\} Technical Profile`\} \
+                        className="w-1/2 h-auto object-contain opacity-90 hover:opacity-100 transition-opacity" \
+                    />\
+                </div>\
+              </div>\
+            )\}\
+          </div>\
+        </div>\
+      </div>\
+    </div>\
+  );\
+\};\
+\
+const Hero = (\{ scrollToSection \}) => (\
+  <section id="home" className="relative h-screen flex items-center justify-center overflow-hidden">\
+    <div className="absolute inset-0 z-0">\
+      <img \
+        src="https://www.cortizo.com/ficheros/sistemasinline/MTc2MDUzMzU5Nl81NV9jb3JfdmlzaW9uX2NvcnJlZGVyYV9ycHRfZW4,/images/cor_vision_1.jpg" \
+        alt="Cortizo Cor Vision Style Interior" \
+        className="w-full h-full object-cover opacity-60"\
+      />\
+      <div className="absolute inset-0 bg-gradient-to-b from-stone-950/70 via-stone-950/20 to-stone-950" />\
+    </div>\
+\
+    <div className="relative z-10 text-center px-4 max-w-4xl mx-auto animate-in fade-in zoom-in duration-1000">\
+      <p className="text-stone-300 tracking-[0.4em] uppercase text-sm mb-6">The Tri-State Area's Premier Supplier</p>\
+      <h2 className="text-5xl md:text-7xl font-serif text-white mb-8 leading-tight">\
+        Framing the <br/> <span className="italic text-stone-200">European Standard</span>\
+      </h2>\
+      <p className="text-stone-300 text-lg md:text-xl font-light mb-12 max-w-2xl mx-auto leading-relaxed">\
+        High-performance European aluminum windows and doors, engineered for superior energy efficiency and uncompromising quality, expertly installed in the New York Tri-State Area.\
+      </p>\
+      <button \
+        onClick=\{() => scrollToSection('collection')\}\
+        className="group bg-transparent border border-white text-white px-8 py-4 uppercase tracking-widest text-xs hover:bg-white hover:text-stone-950 transition-all duration-300 flex items-center mx-auto gap-4"\
+      >\
+        View Collection\
+        <ArrowRight size=\{16\} className="group-hover:translate-x-1 transition-transform" />\
+      </button>\
+    </div>\
+  </section>\
+);\
+\
+const Collection = (\{ onProductSelect \}) => \{\
+  return (\
+    <section id="collection" className="bg-stone-950 py-20 px-6">\
+      <FadeInSection>\
+        <div className="max-w-7xl mx-auto">\
+          <div className="mb-20">\
+            <h2 className="text-4xl md:text-5xl font-serif text-white mb-4">The Collection</h2>\
+            <div className="w-24 h-0.5 bg-stone-700"></div>\
+            <p className="text-stone-400 mt-6 max-w-xl text-lg font-light">\
+              Our curated selection of European aluminum profiles offers distinct aesthetics without compromising thermal efficiency. Click a product to explore specifications.\
+            </p>\
+          </div>\
+\
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">\
+            \{PRODUCTS.map((item) => (\
+              <div \
+                key=\{item.id\} \
+                onClick=\{() => onProductSelect(item)\}\
+                className="group cursor-pointer transform transition duration-500 hover:scale-[1.02] hover:shadow-xl"\
+              >\
+                <div className="overflow-hidden mb-6 relative aspect-[3/4] border border-transparent group-hover:border-stone-600 transition-colors duration-500 rounded-sm">\
+                  <img \
+                    src=\{item.img\} \
+                    alt=\{item.title\} \
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100"\
+                  />\
+                  <div className="absolute inset-0 border border-stone-800 group-hover:border-white/20 transition-colors duration-500"></div>\
+                  \
+                  \{/* Hover Overlay */\}\
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-black/20">\
+                     <span className="bg-white text-stone-950 px-6 py-2 uppercase text-xs tracking-widest font-bold">View Details</span>\
+                  </div>\
+                </div>\
+                <h3 className="text-xl text-white font-serif mb-2 group-hover:text-stone-300 transition-colors">\{item.title\}</h3>\
+                <p className="text-stone-500 text-sm leading-relaxed">\{item.shortDesc\}</p>\
+              </div>\
+            ))\}\
+          </div>\
+        </div>\
+      </FadeInSection>\
+    </section>\
+  );\
+\};\
+\
+const Services = () => \{\
+  const services = [\
+    \{\
+      icon: <Factory size=\{32\} />,\
+      title: "Direct Manufacturer Access",\
+      desc: "Dardha Group operates in 'first position,' sourcing materials directly from manufacturers. This approach eliminates intermediaries, ensuring clients receive authentic products and significant cost savings. Our established global contacts allow us to offer exclusive access to premium materials, tailored to specific project requirements."\
+    \},\
+    \{\
+      icon: <Wrench size=\{32\} />,\
+      title: "Installation",\
+      desc: "A window is only as good as its installation. Our in-house team of certified installers ensures that every unit is fitted to passive-house standards for water and air tightness."\
+    \},\
+    \{\
+      icon: <CheckCircle size=\{32\} />,\
+      title: "Service",\
+      desc: "Dardha Group is your long-term partner. We provide ongoing maintenance and adjustment services to ensure your investment operates flawlessly for decades."\
+    \}\
+  ];\
+\
+  return (\
+    <section id="services" className="bg-stone-900 py-20 px-6">\
+      <FadeInSection>\
+        <div className="max-w-7xl mx-auto">\
+          <div className="text-center mb-24">\
+            <p className="text-stone-400 uppercase tracking-widest text-xs mb-4">End-to-End Excellence</p>\
+            <h2 className="text-4xl md:text-5xl font-serif text-white">Our Process</h2>\
+          </div>\
+\
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 relative">\
+            <div className="hidden md:block absolute top-12 left-0 w-full h-px bg-stone-800 -z-0"></div>\
+\
+            \{services.map((s, i) => (\
+              <div key=\{i\} className="relative z-10 bg-stone-900 p-8 border border-stone-800 hover:border-stone-600 transition-colors duration-500 flex flex-col transform hover:translate-y-[-5px] transition duration-300">\
+                <div className="w-16 h-16 bg-stone-800 rounded-full flex items-center justify-center text-white mb-8 mx-auto shadow-2xl">\
+                  \{s.icon\}\
+                </div>\
+                \{/* Fixed height header container ensures paragraphs align perfectly */\}\
+                <div className="min-h-[4rem] mb-6 flex items-center justify-center">\
+                   <h3 className="text-2xl text-white font-serif text-center leading-tight">\{s.title\}</h3>\
+                </div>\
+                <p className="text-stone-400 text-center leading-relaxed font-light flex-grow">\
+                  \{s.desc\}\
+                </p>\
+              </div>\
+            ))\}\
+          </div>\
+        </div>\
+      </FadeInSection>\
+    </section>\
+  );\
+\};\
+\
+const Warranty = () => (\
+  <section id="warranty" className="bg-white py-20 px-6 relative overflow-hidden">\
+    <div className="absolute top-0 right-0 w-1/2 h-full bg-stone-100 hidden md:block"></div>\
+    \
+    <FadeInSection>\
+      <div className="max-w-7xl mx-auto w-full relative z-10 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">\
+        <div>\
+          <div className="flex items-center gap-4 mb-8">\
+            <Shield className="text-stone-900" size=\{40\} />\
+            <h2 className="text-4xl md:text-6xl font-serif text-stone-900">Peace of Mind</h2>\
+          </div>\
+          <p className="text-stone-600 text-lg mb-12 leading-relaxed">\
+            Luxury requires reliability. We stand behind our engineering and our craftsmanship with industry-leading coverage that protects your investment.\
+          </p>\
+\
+          <div className="space-y-8">\
+            <div className="border-l-4 border-stone-900 pl-6">\
+              <h3 className="text-7xl font-serif text-stone-900 mb-2">25<span className="text-2xl ml-2 text-stone-500">Years</span></h3>\
+              <p className="text-stone-800 font-bold uppercase tracking-widest text-sm mb-1">Factory Warranty</p>\
+              <p className="text-stone-500 text-sm">Coverage on profile integrity, finish, and hardware functionality directly from our European partners.</p>\
+            </div>\
+\
+            <div className="border-l-4 border-stone-400 pl-6">\
+              <h3 className="text-7xl font-serif text-stone-400 mb-2">01<span className="text-2xl ml-2 text-stone-500">Year</span></h3>\
+              <p className="text-stone-800 font-bold uppercase tracking-widest text-sm mb-1">Service Warranty</p>\
+              <p className="text-stone-500 text-sm">Comprehensive labor coverage on all installations performed by Dardha Group specialists.</p>\
+            </div>\
+          </div>\
+        </div>\
+\
+        <div className="h-full min-h-[500px] relative">\
+          <img \
+              src="https://www.aliplast.com/web/image/333488-c26e7934/deuren.webp"\
+              alt="Precision Engineering Detail"\
+              className="w-full h-full object-cover shadow-2xl grayscale hover:grayscale-0 transition-all duration-700"\
+          />\
+        </div>\
+      </div>\
+    </FadeInSection>\
+  </section>\
+);\
+\
+const Contact = () => \{\
+  const [formData, setFormData] = useState(\{\
+    name: '',\
+    email: '',\
+    location: '',\
+    message: ''\
+  \});\
+\
+  const handleSubmit = (e) => \{\
+    e.preventDefault();\
+    const \{ name, email, location, message \} = formData;\
+    \
+    // Construct email parameters\
+    const subject = `New Project Inquiry: $\{name\}`;\
+    const body = `Name: $\{name\}\\nEmail: $\{email\}\\nLocation: $\{location\}\\n\\nMessage:\\n$\{message\}`;\
+    \
+    // Open default mail client\
+    window.location.href = `mailto:xhovano@dardhagroup.com?subject=$\{encodeURIComponent(subject)\}&body=$\{encodeURIComponent(body)\}`;\
+  \};\
+\
+  return (\
+    <section id="contact" className="bg-stone-950 py-20 px-6">\
+      <FadeInSection>\
+        <div className="max-w-4xl mx-auto w-full">\
+          <div className="text-center mb-16">\
+            <h2 className="text-4xl md:text-5xl font-serif text-white mb-6">Begin Your Project</h2>\
+            <p className="text-stone-400 text-lg">Serving the New York Tri-State Area and beyond.</p>\
+          </div>\
+\
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 bg-stone-900 p-12 border border-stone-800">\
+            <div className="space-y-8">\
+                <div>\
+                  <h3 className="text-white font-serif text-xl mb-4">Dardha Group LLC</h3>\
+                  <p className="text-stone-500 text-sm leading-relaxed">\
+                    Elevating architectural standards across the Tri-State area through precision engineering and white-glove service.\
+                  </p>\
+                </div>\
+               \
+                <div className="space-y-4">\
+                  <div className="flex items-center gap-4 text-stone-400">\
+                    <MapPin size=\{18\} />\
+                    <span>Norwalk, CT 06851</span>\
+                  </div>\
+                  <div className="flex items-center gap-4 text-stone-400">\
+                    <Phone size=\{18\} />\
+                    <span>(914) 514-0628</span>\
+                  </div>\
+                  <div className="flex items-center gap-4 text-stone-400">\
+                    <Mail size=\{18\} />\
+                    <span>info@dardhagroup.com</span>\
+                  </div>\
+                </div>\
+            </div>\
+\
+            <form className="space-y-6" onSubmit=\{handleSubmit\}>\
+              <div className="space-y-2">\
+                <label className="text-xs uppercase tracking-widest text-stone-500">Full Name</label>\
+                <input \
+                  type="text" \
+                  required\
+                  value=\{formData.name\}\
+                  onChange=\{(e) => setFormData(\{...formData, name: e.target.value\})\}\
+                  className="w-full bg-stone-950 border-b border-stone-700 text-white p-2 focus:outline-none focus:border-white transition-colors" \
+                />\
+              </div>\
+              <div className="space-y-2">\
+                <label className="text-xs uppercase tracking-widest text-stone-500">Email Address</label>\
+                <input \
+                  type="email" \
+                  required\
+                  value=\{formData.email\}\
+                  onChange=\{(e) => setFormData(\{...formData, email: e.target.value\})\}\
+                  className="w-full bg-stone-950 border-b border-stone-700 text-white p-2 focus:outline-none focus:border-white transition-colors" \
+                />\
+              </div>\
+              <div className="space-y-2">\
+                <label className="text-xs uppercase tracking-widest text-stone-500">Project Location</label>\
+                <input \
+                  type="text" \
+                  placeholder="e.g. New York, NY" \
+                  value=\{formData.location\}\
+                  onChange=\{(e) => setFormData(\{...formData, location: e.target.value\})\}\
+                  className="w-full bg-stone-950 border-b border-stone-700 text-white p-2 focus:outline-none focus:border-white transition-colors" \
+                />\
+              </div>\
+              <div className="space-y-2">\
+                <label className="text-xs uppercase tracking-widest text-stone-500">Message</label>\
+                <textarea \
+                  rows=\{4\} \
+                  required\
+                  value=\{formData.message\}\
+                  onChange=\{(e) => setFormData(\{...formData, message: e.target.value\})\}\
+                  className="w-full bg-stone-950 border-b border-stone-700 text-white p-2 focus:outline-none focus:border-white transition-colors resize-none"\
+                ></textarea>\
+              </div>\
+              <button className="bg-white text-stone-950 px-8 py-3 uppercase tracking-widest text-xs font-bold hover:bg-stone-200 transition-colors w-full md:w-auto">\
+                Submit Inquiry\
+              </button>\
+            </form>\
+          </div>\
+        </div>\
+      </FadeInSection>\
+    </section>\
+  );\
+\};\
+\
+const SalesConcierge = (\{ scrollToSection \}) => \{\
+  const [isOpen, setIsOpen] = useState(false);\
+  const [messages, setMessages] = useState([\
+    \{ type: 'bot', text: 'Welcome to Dardha Group. I am your digital concierge. How may I assist you with your project today?' \}\
+  ]);\
+\
+  const handleOption = (option) => \{\
+    setMessages(prev => [...prev, \{ type: 'user', text: option \}]);\
+\
+    setTimeout(() => \{\
+      let botResponse = "";\
+      if (option === "Request a Quote") \{\
+        botResponse = "Excellent choice. I have scrolled you to our priority inquiry form below.";\
+        scrollToSection('contact');\
+      \} else if (option === "Warranty Information") \{\
+        botResponse = "We offer a market-leading 25-Year Factory Warranty and 1-Year Service Warranty. Please see the details here.";\
+        scrollToSection('warranty');\
+      \} else if (option === "View Products") \{\
+        botResponse = "Explore our bespoke European collection. The slimline sliders are particularly popular this season.";\
+        scrollToSection('collection');\
+      \}\
+      setMessages(prev => [...prev, \{ type: 'bot', text: botResponse \}]);\
+    \}, 600);\
+  \};\
+\
+  return (\
+    <>\
+      \{!isOpen && (\
+        <button \
+          onClick=\{() => setIsOpen(true)\}\
+          className="fixed bottom-8 right-8 z-50 bg-white text-stone-950 p-4 rounded-full shadow-2xl hover:bg-stone-200 transition-all duration-300 animate-in fade-in slide-in-from-bottom-4 group"\
+        >\
+          <MessageSquare size=\{24\} />\
+          <span className="absolute right-0 top-0 flex h-3 w-3">\
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-stone-400 opacity-75"></span>\
+            <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>\
+          </span>\
+        </button>\
+      )\}\
+\
+      \{isOpen && (\
+        <div className="fixed bottom-8 right-8 z-50 w-80 md:w-96 bg-stone-900 border border-stone-700 shadow-2xl flex flex-col animate-in slide-in-from-bottom-2 rounded-lg overflow-hidden">\
+          <div className="bg-stone-950 p-4 border-b border-stone-800 flex justify-between items-center">\
+            <div className="flex items-center gap-3">\
+              <div className="w-10 h-10 bg-stone-800 rounded-full flex items-center justify-center text-white border border-stone-600">\
+                <User size=\{20\} />\
+              </div>\
+              <div>\
+                <h4 className="text-white font-serif text-sm">Dardha Concierge</h4>\
+                <p className="text-stone-500 text-[10px] uppercase tracking-widest">Online Now</p>\
+              </div>\
+            </div>\
+            <button onClick=\{() => setIsOpen(false)\} className="text-stone-500 hover:text-white">\
+              <X size=\{18\} />\
+            </button>\
+          </div>\
+\
+          <div className="h-80 overflow-y-auto p-4 space-y-4 bg-stone-900/95">\
+            \{messages.map((msg, idx) => (\
+              <div key=\{idx\} className=\{`flex $\{msg.type === 'user' ? 'justify-end' : 'justify-start'\}`\}>\
+                <div className=\{`max-w-[85%] p-3 text-sm leading-relaxed $\{\
+                  msg.type === 'user' \
+                    ? 'bg-white text-stone-950 rounded-l-lg rounded-tr-lg' \
+                    : 'bg-stone-800 text-stone-200 rounded-r-lg rounded-tl-lg border border-stone-700'\
+                \}`\}>\
+                  \{msg.text\}\
+                </div>\
+              </div>\
+            ))\}\
+          </div>\
+\
+          <div className="p-4 bg-stone-950 border-t border-stone-800">\
+            <p className="text-xs text-stone-500 mb-3 uppercase tracking-widest">Suggested Actions</p>\
+            <div className="space-y-2">\
+              <button onClick=\{() => handleOption("Request a Quote")\} className="w-full text-left text-xs text-white p-2 hover:bg-stone-800 border border-stone-800 transition-colors flex justify-between group">\
+                Request a Quote <ChevronRight size=\{14\} className="opacity-0 group-hover:opacity-100 transition-opacity" />\
+              </button>\
+              <button onClick=\{() => handleOption("View Products")\} className="w-full text-left text-xs text-white p-2 hover:bg-stone-800 border border-stone-800 transition-colors flex justify-between group">\
+                View Products <ChevronRight size=\{14\} className="opacity-0 group-hover:opacity-100 transition-opacity" />\
+              </button>\
+              <button onClick=\{() => handleOption("Warranty Information")\} className="w-full text-left text-xs text-white p-2 hover:bg-stone-800 border border-stone-800 transition-colors flex justify-between group">\
+                Warranty Information <ChevronRight size=\{14\} className="opacity-0 group-hover:opacity-100 transition-opacity" />\
+              </button>\
+            </div>\
+          </div>\
+        </div>\
+      )\}\
+    </>\
+  );\
+\};\
+\
+const App = () => \{\
+  const [activeSection, setActiveSection] = useState('home');\
+  const [isScrolled, setIsScrolled] = useState(false);\
+  const [selectedProduct, setSelectedProduct] = useState(null);\
+  const [showWhyAluminum, setShowWhyAluminum] = useState(false);\
+  const [buttonOverLight, setButtonOverLight] = useState(false); // Track if buttons are over light bg\
+\
+  // Scroll to specific section ID (and exit detail view)\
+  const scrollToSection = (id) => \{\
+    setSelectedProduct(null); // Return to main view\
+    setShowWhyAluminum(false);\
+    // Give time for state update to re-render main view before scrolling\
+    setTimeout(() => \{\
+      const element = document.getElementById(id);\
+      if (element) \{\
+        element.scrollIntoView(\{ behavior: 'smooth' \});\
+      \}\
+    \}, 100);\
+    setActiveSection(id);\
+  \};\
+\
+  // Monitor scroll for styling nav and setting active section\
+  useEffect(() => \{\
+    const handleScroll = () => \{\
+      if (selectedProduct || showWhyAluminum) return; // Don't track scroll on detail page\
+\
+      setIsScrolled(window.scrollY > 50);\
+      \
+      const sections = ['home', 'collection', 'services', 'warranty', 'contact'];\
+      let currentSection = 'home';\
+      const viewportMiddle = window.scrollY + (window.innerHeight / 2);\
+      const buttonPosition = window.scrollY + window.innerHeight - 80; // Approximate position of buttons (bottom-20)\
+\
+      for (const section of sections) \{\
+        const element = document.getElementById(section);\
+        if (element) \{\
+          const \{ offsetTop, offsetHeight \} = element;\
+          \
+          // Main Nav Active State Logic (Middle of screen)\
+          if (viewportMiddle >= offsetTop && viewportMiddle < offsetTop + offsetHeight) \{\
+            currentSection = section;\
+          \}\
+\
+          // Floating Button Color Logic\
+          // Check if the buttons are physically over the 'warranty' section (which is white)\
+          if (section === 'warranty') \{\
+             if (buttonPosition >= offsetTop && buttonPosition < offsetTop + offsetHeight) \{\
+                setButtonOverLight(true);\
+             \} else \{\
+                // This logic is simplified in the final effect below for cleaner state management\
+             \}\
+          \}\
+        \}\
+      \}\
+      setActiveSection(currentSection);\
+\
+      // Re-verify button light state cleanly\
+      const warrantyEl = document.getElementById('warranty');\
+      if (warrantyEl) \{\
+         const \{ offsetTop, offsetHeight \} = warrantyEl;\
+         setButtonOverLight(buttonPosition >= offsetTop && buttonPosition < offsetTop + offsetHeight);\
+      \} else \{\
+         setButtonOverLight(false);\
+      \}\
+    \};\
+\
+    window.addEventListener('scroll', handleScroll);\
+    return () => window.removeEventListener('scroll', handleScroll);\
+  \}, [selectedProduct, showWhyAluminum]);\
+\
+  return (\
+    <div className="font-sans bg-stone-950 text-stone-200 min-h-screen selection:bg-stone-700 selection:text-white">\
+      <Navigation \
+        activeSection=\{activeSection\} \
+        scrollToSection=\{scrollToSection\} \
+        isScrolled=\{isScrolled\}\
+        isDetailPage=\{!!selectedProduct\}\
+        isInfoPage=\{showWhyAluminum\}\
+        onBack=\{() => \{\
+            setSelectedProduct(null);\
+            setShowWhyAluminum(false);\
+        \}\}\
+      />\
+      \
+      \{showWhyAluminum ? (\
+         <WhyAluminumPage \
+            onBack=\{() => setShowWhyAluminum(false)\} \
+            onInquire=\{() => \{\
+                setShowWhyAluminum(false);\
+                setTimeout(() => scrollToSection('contact'), 100);\
+            \}\}\
+         />\
+      ) : selectedProduct ? (\
+        <ProductPage \
+          product=\{selectedProduct\} \
+          onBack=\{() => scrollToSection('collection')\}\
+          onInquire=\{() => scrollToSection('contact')\}\
+        />\
+      ) : (\
+        <main>\
+          <Hero scrollToSection=\{scrollToSection\} />\
+          <Collection onProductSelect=\{setSelectedProduct\} />\
+          <Services />\
+          <Warranty />\
+          <Contact />\
+        </main>\
+      )\}\
+\
+      \{/* Floating Info Button */\}\
+      \{!showWhyAluminum && !selectedProduct && (\
+        <button\
+          onClick=\{() => setShowWhyAluminum(true)\}\
+          className=\{`fixed bottom-8 left-8 z-40 backdrop-blur-md border px-8 py-4 rounded-full shadow-2xl transition-all duration-300 flex items-center gap-3 group animate-in fade-in slide-in-from-bottom-4 $\{\
+              buttonOverLight\
+              ? 'bg-stone-950 text-white border-stone-800 hover:bg-stone-800' // Dark style for light BG\
+              : 'bg-white/10 border-white/20 text-white hover:bg-white hover:text-stone-950' // Light/Glass style for dark BG\
+          \}`\}\
+        >\
+          <span className="text-xs uppercase tracking-widest font-bold hidden md:inline">Why Choose Aluminum?</span>\
+          <span className="text-xs uppercase tracking-widest font-bold md:hidden">Why Aluminum?</span>\
+          <ArrowRight size=\{16\} className="group-hover:translate-x-1 transition-transform"/>\
+        </button>\
+      )\}\
+\
+      <SalesConcierge scrollToSection=\{scrollToSection\} />\
+\
+      <footer className="bg-stone-950 border-t border-stone-900 py-8 text-center">\
+        <p className="text-stone-600 text-xs uppercase tracking-widest">\
+          \'a9 \{new Date().getFullYear()\} Dardha Group LLC. All Rights Reserved.\
+        </p>\
+      </footer>\
+    </div>\
+  );\
+\};\
+\
+export default App;}

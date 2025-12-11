@@ -1,0 +1,879 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2487.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Dardha Group LLC - Luxury European Fenestration&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Load Lucide Icons from CDN for JS manipulation --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/lucide@latest"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap');</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--font-sans: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--font-serif: 'Playfair Display', serif;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: var(--font-sans);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #0c0a09; /* stone-950 */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #d6d3d1; /* stone-200 */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>scroll-behavior: smooth;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.font-serif {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: var(--font-serif);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Custom scrollbar for dark theme */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar-track {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #1c1917;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar-thumb {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #44403c;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar-thumb:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #57534e;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-stone-950"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Primary Application Container --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="app-container" class="min-h-screen"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Navigation will be injected here --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;nav id="navigation-bar"&gt;&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Main Content Area - Swapped for detail pages --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="main-content-wrapper"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Content will be rendered here by JS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Floating UI Elements --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="floating-ui"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Why Aluminum Button --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="why-aluminum-btn" class="fixed bottom-8 left-8 z-40 backdrop-blur-md border px-8 py-4 rounded-full shadow-2xl transition-all duration-300 flex items-center gap-3 group animate-in fade-in slide-in-from-bottom-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="text-xs uppercase tracking-widest font-bold hidden md:inline"&gt;Why Choose Aluminum?&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="text-xs uppercase tracking-widest font-bold md:hidden"&gt;Why Aluminum?&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;i class="lucide-arrow-right group-hover:translate-x-1 transition-transform" data-lucide="arrow-right" data-size="16"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Sales Concierge Chat --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="concierge-chat-container"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Footer --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;footer class="bg-stone-950 border-t border-stone-900 py-8 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-stone-600 text-xs uppercase tracking-widest"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>© &lt;span id="current-year"&gt;&lt;/span&gt; Dardha Group LLC. All Rights Reserved.</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('current-year').textContent = new Date().getFullYear();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- GLOBAL STATE AND DATA ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let state = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentPage: 'home', // 'home', 'product', 'info'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>selectedProduct: null,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showConcierge: false,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>activeSection: 'home',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showWhyAluminum: false,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>isScrolled: false,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>buttonOverLight: false</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const PRODUCTS = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>id: 'casements',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title: "Thermal Casements Systems",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>shortDesc: "High-performance tilt-and-turn windows for the modern home.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>longDesc: "The classic window, re-engineered for the future. Our Thermal Casement series utilizes advanced thermal break technology to deliver Passive House standard insulation. The tilt-and-turn functionality provides secure ventilation and easy cleaning, wrapped in a sleek, flat-profile aesthetic that complements contemporary facades.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>partners: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: "Aluprof", url: "https://aluprof.com/gb/products/aluminium-windows" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: "Aliplast", url: "https://www.aliplast.com/en/producten/ramen" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: "Reynaers", url: "https://www.reynaers.com/products/windows" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: "Cortizo", url: "https://www.cortizo.com/en/sistemas/desplegar/6/hinged-window-and-door-systems-.html" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>specs: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ label: "Style", value: "Tilt &amp; Turn" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ label: "Insulation", value: "Passive House Ready" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ label: "Sound", value: "Up to 48dB Reduction" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ label: "Material", value: "Thermally Broken Aluminum" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>img: "https://www.aprodoor.com/wp-content/uploads/2025/02/Tilt-and-Turn-Window-in-a-bright-room-with-autumn-view.webp",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>detailImg: "https://www.aprodoor.com/wp-content/uploads/2025/02/Tilt-and-Turn-Window-in-a-bright-room-with-autumn-view.webp"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>id: 'slimline',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title: "Sliding Door Systems",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>shortDesc: "Floor-to-ceiling glass with minimal visible aluminum sightlines.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>longDesc: "Our Slimline Sliding Systems redefine the boundary between interior and exterior. Featuring ultra-thin aluminum profiles that are virtually invisible, these systems offer maximum transparency without compromising structural integrity. Engineered for smooth operation even with massive glass panes, they are the epitome of modern architectural glazing.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>partners: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: "Aluprof", url: "https://aluprof.com/gb/products/sliding-doors" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: "Aliplast", url: "https://www.aliplast.com/en/producten/schuiframen-en-vouwwanden" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: "Reynaers", url: "https://www.reynaers.com/products/sliding-folding" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: "Cortizo", url: "https://www.cortizo.com/en/sistemas/desplegar/2/sliding-window-and-door-systems-.html" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>specs: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ label: "Sightline", value: "20mm Interlock" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ label: "Max Height", value: "4.5 Meters" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ label: "Glazing", value: "Triple Pane Available" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ label: "Thermal", value: "Uw ≥ 0.8 W/m²K" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>img: "https://www.bespokeglazingdesign.co.uk/wp-content/uploads/2024/01/2450.vision2-1.jpg",<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>detailImg: "https://www.bespokeglazingdesign.co.uk/wp-content/uploads/2024/01/2450.vision2-1.jpg"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>id: 'curtain-wall',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title: "Curtain Wall Systems",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>shortDesc: "Seamless glass facades for monumental residential and commercial envelopes.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>longDesc: "Redefining the building envelope, our Curtain Wall systems offer a continuous, lightweight facade that maximizes natural light and thermal performance. Designed for high-end residential and commercial applications, these stick-built or unitized systems allow for expansive glass surfaces with minimal structural interference.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>partners: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: "Aluprof", url: "https://aluprof.com/gb/products/facades" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: "Aliplast", url: "https://www.aliplast.com/en/producten/gordijngevels" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: "Reynaers", url: "https://www.reynaers.com/products/curtain-walls" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: "Cortizo", url: "https://www.cortizo.com/en/sistemas/desplegar/4/facades.html" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>specs: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ label: "Face Width", value: "50mm Sightline" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ label: "Glazing", value: "Up to 60mm Thickness" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ label: "U-Value", value: "0.7 W/m²K" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ label: "Type", value: "Stick &amp; Unitized" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>img: "https://www.reynaers.com/sites/default/files/public/styles/page_header_large/public/inriver/67940_2015%20-%20NL%20-%20Het%20Brouwhuis%20Oisterwijk%20%289%29.webp?h=56d0ca2e&amp;itok=L0rDurd6=80&amp;w=1870&amp;auto=format&amp;fit=crop",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>detailImg: "https://www.reynaers.com/sites/default/files/public/styles/page_header_large/public/inriver/67940_2015%20-%20NL%20-%20Het%20Brouwhuis%20Oisterwijk%20%289%29.webp?h=56d0ca2e&amp;itok=L0rDurd6=80&amp;w=1874&amp;auto=format&amp;fit=crop"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>id: 'pivot',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title: "Pivot Doors Systems",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>shortDesc: "Statement entryways featuring architectural-grade aluminum.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>longDesc: "Make a definitive statement at your threshold. Our Pivot Doors abandon traditional hinges for a vertical axis mechanism, allowing for wider, taller, and heavier panels that swing effortlessly. Clad in premium aluminum or seamlessly integrated with glass, these doors offer a weightless operation that defies their monumental scale.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>partners: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: "Aliplast", url: "https://www.aliplast.com/en/producten/deuren" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ name: "Reynaers", url: "https://www.reynaers.com/products/doors/masterline-8/pivot-door" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>specs: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ label: "Operation", value: "360° Axis" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ label: "Max Width", value: "2.5 Meters" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ label: "Security", value: "5-Point Locking" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ label: "Finish", value: "Anodized / Powder Coat" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>img: "https://www.reynaers.com/sites/default/files/public/styles/product_header/public/inriver/images/99281_MasterLine%208%20XL%20Pivoting%20Doors.webp?h=854a7be2&amp;itok=6-syhUnv",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>detailImg: "https://www.reynaers.com/sites/default/files/public/styles/product_header/public/inriver/images/99281_MasterLine%208%20XL%20Pivoting%20Doors.webp?h=854a7be2&amp;itok=6-syhUnv"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- CORE RENDER FUNCTION ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateState(newState, skipRender = false) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Object.assign(state, newState);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!skipRender) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderApp();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function scrollToSection(id) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateState({<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>currentPage: 'home',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>selectedProduct: null,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showWhyAluminum: false</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, true);<span class="Apple-converted-space"> </span></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const element = document.getElementById(id);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (element) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>element.scrollIntoView({ behavior: 'smooth' });</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, 50);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.activeSection = id; // Update active section state immediately</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderApp(); // Re-render to update nav bar</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function navigateToProduct(product) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Need to parse the URL encoded JSON string back to an object</p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>product = JSON.parse(decodeURIComponent(product));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch(e) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>console.error("Error parsing product JSON:", e);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateState({</p>
+<p class="p1"><span class="Apple-converted-space">                </span>currentPage: 'product',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>selectedProduct: product,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showWhyAluminum: false</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>window.scrollTo(0, 0);<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function navigateToInfoPage() {</p>
+<p class="p1"><span class="Apple-converted-space">             </span>updateState({</p>
+<p class="p1"><span class="Apple-converted-space">                </span>currentPage: 'info',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>selectedProduct: null,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showWhyAluminum: true</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>window.scrollTo(0, 0);<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function goHome() {</p>
+<p class="p1"><span class="Apple-converted-space">             </span>updateState({</p>
+<p class="p1"><span class="Apple-converted-space">                </span>currentPage: 'home',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>selectedProduct: null,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showWhyAluminum: false</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>window.scrollTo(0, 0);<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- HTML TEMPLATES ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function getNavigationHTML() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const isDetailPage = state.currentPage !== 'home';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const isScrolledClass = state.isScrolled || isDetailPage ? 'bg-stone-950/95 backdrop-blur-md py-4 shadow-lg' : 'bg-transparent py-8';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const showBackButton = isDetailPage || state.showWhyAluminum;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const navItems = [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 'home', label: 'Home' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 'collection', label: 'The Collection' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 'services', label: 'Services' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 'warranty', label: 'Warranty' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 'contact', label: 'Contact' }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const navLinksHTML = navItems.map(item =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>onclick="scrollToSection('${item.id}')"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>class="text-sm tracking-widest uppercase transition-colors duration-300 relative group</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${state.activeSection === item.id &amp;&amp; !isDetailPage ? 'text-white' : 'text-stone-400 hover:text-white'}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${item.label}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${state.activeSection === item.id &amp;&amp; !isDetailPage ?<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>'&lt;span class="absolute bottom-[-4px] left-0 w-full h-0.5 bg-white"&gt;&lt;/span&gt;' :</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>'&lt;span class="absolute bottom-[-4px] left-0 w-full h-0.5 bg-transparent group-hover:bg-stone-500 transition-all duration-300 scale-x-0 group-hover:scale-x-100 origin-left"&gt;&lt;/span&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;nav class="fixed w-full z-50 transition-all duration-500 ${isScrolledClass}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="max-w-7xl mx-auto px-6 flex justify-between items-center w-full"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div onclick="${showBackButton ? 'goHome()' : 'scrollToSection(\'home\')'}" class="cursor-pointer group flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>${showBackButton ? '&lt;i data-lucide="chevron-left" class="text-stone-400 group-hover:text-white transition-colors" data-size="24"&gt;&lt;/i&gt;' : ''}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h1 class="text-2xl font-serif tracking-widest text-white uppercase border-b border-transparent group-hover:border-stone-500 transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>Dardha Group</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-[0.6rem] tracking-[0.3em] text-stone-400 uppercase mt-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>Luxury European Fenestration</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Desktop Nav --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="hidden md:flex space-x-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>${navLinksHTML}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Mobile Menu Toggle (Simplified for this pure JS example) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button class="md:hidden text-white" onclick="alert('Menu functionality for mobile is simplified for this demo.')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i data-lucide="menu" data-size="24"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function getHeroHTML() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;section id="home" class="relative h-screen flex items-center justify-center overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="absolute inset-0 z-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;img<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>src="https://www.cortizo.com/ficheros/sistemasinline/MTc2MDUzMzU5Nl81NV9jb3JfdmlzaW9uX2NvcnJlZGVyYV9ycHRfZW4,/images/cor_vision_1.jpg"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>alt="Cortizo Cor Vision Style Interior"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>class="w-full h-full object-cover opacity-60"</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="absolute inset-0 bg-gradient-to-b from-stone-950/70 via-stone-950/20 to-stone-950"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="relative z-10 text-center px-4 max-w-4xl mx-auto animate-in fade-in zoom-in duration-1000"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-stone-300 tracking-[0.4em] uppercase text-sm mb-6"&gt;The Tri-State Area's Premier Supplier&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h2 class="text-5xl md:text-7xl font-serif text-white mb-8 leading-tight"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Framing the &lt;br/&gt; &lt;span class="italic text-stone-200"&gt;European Standard&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-stone-300 text-lg md:text-xl font-light mb-12 max-w-2xl mx-auto leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>High-performance European aluminum windows and doors, engineered for superior energy efficiency and uncompromising quality, expertly installed in the New York Tri-State Area.</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>onclick="scrollToSection('collection')"</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>class="group bg-transparent border border-white text-white px-8 py-4 uppercase tracking-widest text-xs hover:bg-white hover:text-stone-950 transition-all duration-300 flex items-center mx-auto gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>View Collection</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i data-lucide="arrow-right" data-size="16" class="group-hover:translate-x-1 transition-transform"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function getCollectionHTML() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const productCards = PRODUCTS.map(item =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div onclick="navigateToProduct('${encodeURIComponent(JSON.stringify(item))}')" class="group cursor-pointer transform transition duration-500 hover:scale-[1.02] hover:shadow-xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="overflow-hidden mb-6 relative aspect-[3/4] border border-transparent group-hover:border-stone-600 transition-colors duration-500 rounded-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;img<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>src="${item.img}"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>alt="${item.title}"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100"</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="absolute inset-0 border border-stone-800 group-hover:border-white/20 transition-colors duration-500"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-black/20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="bg-white text-stone-950 px-6 py-2 uppercase text-xs tracking-widest font-bold"&gt;View Details&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-xl text-white font-serif mb-2 group-hover:text-stone-300 transition-colors"&gt;${item.title}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-stone-500 text-sm leading-relaxed"&gt;${item.shortDesc}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;section id="collection" class="bg-stone-950 py-20 px-6 relative overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="absolute inset-0 z-0 bg-[url('https://images.unsplash.com/photo-1549490349-8643362c36fe?q=80&amp;w=2670&amp;auto=format&amp;fit=crop')] bg-cover bg-center opacity-[0.02]"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="relative z-10 max-w-7xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="mb-20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h2 class="text-4xl md:text-5xl font-serif text-white mb-4"&gt;The Collection&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="w-24 h-0.5 bg-stone-700"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-stone-400 mt-6 max-w-xl text-lg font-light"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>Our curated selection of European aluminum profiles offers distinct aesthetics without compromising thermal efficiency.</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>${productCards}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function getServicesHTML() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const services = [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>icon: 'factory',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>title: "Direct Manufacturer Access",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>desc: "Dardha Group operates in 'first position,' sourcing materials directly from manufacturers. This approach eliminates intermediaries, ensuring clients receive authentic products and significant cost savings. Our established global contacts allow us to offer exclusive access to premium materials, tailored to specific project requirements."</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>icon: 'wrench',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>title: "Installation",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>desc: "A window is only as good as its installation. Our in-house team of certified installers ensures that every unit is fitted to passive-house standards for water and air tightness."</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>icon: 'check-circle',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>title: "Service",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>desc: "Dardha Group is your long-term partner. We provide ongoing maintenance and adjustment services to ensure your investment operates flawlessly for decades."</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const serviceCards = services.map((s, i) =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div key="${i}" class="relative z-10 bg-stone-900 p-8 border border-stone-800 hover:border-stone-600 transition-colors duration-500 flex flex-col transform hover:translate-y-[-5px] transition duration-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-16 h-16 bg-stone-800 rounded-full flex items-center justify-center text-white mb-8 mx-auto shadow-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i data-lucide="${s.icon}" data-size="32"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="min-h-[4rem] mb-6 flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-2xl text-white font-serif text-center leading-tight"&gt;${s.title}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-stone-400 text-center leading-relaxed font-light flex-grow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>${s.desc}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;section id="services" class="bg-stone-900 py-20 px-6 relative overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="absolute inset-0 z-0 bg-[url('https://images.unsplash.com/photo-1510525008544-b07223b2c93d?q=80&amp;w=2670&amp;auto=format&amp;fit=crop')] bg-cover bg-center opacity-[0.03] grayscale"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="relative z-10 max-w-7xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-center mb-24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-stone-400 uppercase tracking-widest text-xs mb-4"&gt;End-to-End Excellence&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h2 class="text-4xl md:text-5xl font-serif text-white"&gt;Our Process&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="hidden md:block absolute top-12 left-0 w-full h-px bg-stone-800 -z-0"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>${serviceCards}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function getWarrantyHTML() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;section id="warranty" class="bg-white py-20 px-6 relative overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="absolute inset-0 z-0 bg-[url('https://images.unsplash.com/photo-1498679450372-23c28a2a8932?q=80&amp;w=2670&amp;auto=format&amp;fit=crop')] bg-cover bg-center opacity-[0.05]"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-16 items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-center gap-4 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i data-lucide="shield" class="text-stone-900" data-size="40"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h2 class="text-4xl md:text-6xl font-serif text-stone-900"&gt;Peace of Mind&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-stone-600 text-lg mb-12 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>Luxury requires reliability. We stand behind our engineering and our craftsmanship with industry-leading coverage that protects your investment.</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="space-y-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="border-l-4 border-stone-900 pl-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h3 class="text-7xl font-serif text-stone-900 mb-2"&gt;25&lt;span class="text-2xl ml-2 text-stone-500"&gt;Years&lt;/span&gt;&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;p class="text-stone-800 font-bold uppercase tracking-widest text-sm mb-1"&gt;Factory Warranty&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;p class="text-stone-500 text-sm"&gt;Coverage on profile integrity, finish, and hardware functionality directly from our European partners.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="border-l-4 border-stone-400 pl-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h3 class="text-7xl font-serif text-stone-400 mb-2"&gt;01&lt;span class="text-2xl ml-2 text-stone-500"&gt;Year&lt;/span&gt;&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;p class="text-stone-800 font-bold uppercase tracking-widest text-sm mb-1"&gt;Service Warranty&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;p class="text-stone-500 text-sm"&gt;Comprehensive labor coverage on all installations performed by Dardha Group specialists.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="h-full min-h-[500px] relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;img<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>src="https://www.aliplast.com/web/image/333488-c26e7934/deuren.webp"</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>alt="Precision Engineering Detail"</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>class="w-full h-full object-cover shadow-2xl grayscale hover:grayscale-0 transition-all duration-700"</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function getContactHTML() {</p>
+<p class="p1"><span class="Apple-converted-space">             </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;section id="contact" class="bg-stone-950 py-20 px-6 relative overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="absolute inset-0 z-0 bg-[url('https://images.unsplash.com/photo-1563212450-4d40232490d1?q=80&amp;w=2670&amp;auto=format&amp;fit=crop')] bg-cover bg-center opacity-[0.05]"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="relative z-10 max-w-4xl mx-auto w-full"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-center mb-16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h2 class="text-4xl md:text-5xl font-serif text-white mb-6"&gt;Begin Your Project&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-stone-400 text-lg"&gt;Serving the New York Tri-State Area and beyond.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 gap-12 bg-stone-900 p-12 border border-stone-800 rounded-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="space-y-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h3 class="text-white font-serif text-xl mb-4"&gt;Dardha Group LLC&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;p class="text-stone-500 text-sm leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>Elevating architectural standards across the Tri-State area through precision engineering and white-glove service.</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="flex items-center gap-4 text-stone-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;i data-lucide="map-pin" data-size="18"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;span&gt;Norwalk, CT 06851&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="flex items-center gap-4 text-stone-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;i data-lucide="phone" data-size="18"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;span&gt;(914) 514-0628&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="flex items-center gap-4 text-stone-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;i data-lucide="mail" data-size="18"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;span&gt;info@dardhagroup.com&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;form class="space-y-6" id="contact-form"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;label class="text-xs uppercase tracking-widest text-stone-500"&gt;Full Name&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;input type="text" name="name" required class="w-full bg-stone-950 border-b border-stone-700 text-white p-2 focus:outline-none focus:border-white transition-colors" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;label class="text-xs uppercase tracking-widest text-stone-500"&gt;Email Address&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;input type="email" name="email" required class="w-full bg-stone-950 border-b border-stone-700 text-white p-2 focus:outline-none focus:border-white transition-colors" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;label class="text-xs uppercase tracking-widest text-stone-500"&gt;Project Location&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;input type="text" name="location" placeholder="e.g. New York, NY" class="w-full bg-stone-950 border-b border-stone-700 text-white p-2 focus:outline-none focus:border-white transition-colors" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;label class="text-xs uppercase tracking-widest text-stone-500"&gt;Message&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;textarea rows="4" name="message" required class="w-full bg-stone-950 border-b border-stone-700 text-white p-2 focus:outline-none focus:border-white transition-colors resize-none"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button type="submit" class="bg-white text-stone-950 px-8 py-3 uppercase tracking-widest text-xs font-bold hover:bg-stone-200 transition-colors w-full md:w-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>Submit Inquiry</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function getMainContentHTML() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;main&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${getHeroHTML()}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${getCollectionHTML()}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${getServicesHTML()}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${getWarrantyHTML()}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${getContactHTML()}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/main&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- DYNAMIC RENDERING AND INITIALIZATION ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderApp() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const wrapper = document.getElementById('main-content-wrapper');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const navBar = document.getElementById('navigation-bar');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>navBar.innerHTML = getNavigationHTML();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lucide.createIcons(); // Initialize Lucide icons in the navigation bar</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (state.currentPage === 'product' &amp;&amp; state.selectedProduct) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>wrapper.innerHTML = renderProductPage(state.selectedProduct);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (state.currentPage === 'info' &amp;&amp; state.showWhyAluminum) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>wrapper.innerHTML = renderWhyAluminumPage();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>wrapper.innerHTML = getMainContentHTML();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>lucide.createIcons(); // Initialize icons in the main content</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderFloatingUI();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>attachEventListeners();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- PRODUCT PAGE RENDERING ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderProductPage(product) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const specsHTML = product.specs.map(spec =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex justify-between items-center border-b border-stone-800 pb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-stone-500 text-sm uppercase tracking-wider"&gt;${spec.label}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-white font-medium"&gt;${spec.value}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const partnersHTML = product.partners.map(partner =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>href="${partner.url}"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>target="_blank"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>rel="noreferrer"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>class="group flex items-center gap-1 text-stone-300 hover:text-white transition-colors border-b border-stone-800 hover:border-white pb-0.5"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="font-serif italic"&gt;${partner.name}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i data-lucide="external-link" data-size="12" class="opacity-0 group-hover:opacity-100 transition-opacity"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const techImgHTML = product.techImg ? `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="mt-8 pt-8 border-t border-stone-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-stone-500 text-xs uppercase tracking-widest mb-4"&gt;Profile Detail&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white/5 p-4 rounded-sm border border-stone-800 flex justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;img<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>src="${product.techImg}"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>alt="${product.title} Technical Profile"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>class="w-1/2 h-auto object-contain opacity-90 hover:opacity-100 transition-opacity"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>` : '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="min-h-screen bg-stone-950 animate-in fade-in slide-in-from-bottom-8 duration-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="relative h-[60vh] w-full overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="absolute inset-0 bg-black/40 z-10"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;img src="${product.detailImg || product.img}" alt="${product.title}" class="w-full h-full object-cover" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="absolute inset-0 z-20 flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-stone-300 tracking-[0.4em] uppercase text-xs mb-4"&gt;The Collection&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h1 class="text-5xl md:text-7xl font-serif text-white"&gt;${product.title}&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="max-w-7xl mx-auto px-6 py-24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 gap-16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h3 class="text-2xl text-white font-serif mb-6"&gt;Overview&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-stone-400 leading-relaxed text-lg font-light mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>${product.longDesc}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                                </span></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="mb-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h4 class="text-xs uppercase tracking-widest text-stone-500 mb-4 font-bold"&gt;Available Systems&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="flex flex-wrap gap-x-6 gap-y-3"&gt;${partnersHTML}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;button onclick="scrollToSection('contact')" class="bg-white text-stone-950 px-8 py-3 uppercase tracking-widest text-xs font-bold hover:bg-stone-200 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>Request Quote</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;button onclick="scrollToSection('collection')" class="border border-stone-700 text-stone-400 px-8 py-3 uppercase tracking-widest text-xs font-bold hover:border-white hover:text-white transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>Back to Collection</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="bg-stone-900 p-8 border border-stone-800 h-fit"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h3 class="text-xl text-white font-serif mb-6 flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;i data-lucide="maximize-2" data-size="18" class="text-stone-500"&gt;&lt;/i&gt; Specifications</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="space-y-6"&gt;${specsHTML}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>${techImgHTML}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- WHY ALUMINUM PAGE RENDERING ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderWhyAluminumPage() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const benefits = [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ icon: 'layers', title: "Minimal Sightlines", desc: "Allows maximum glass area for superior light and unobstructed views." },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ icon: 'thermometer', title: "Superior Insulation", desc: "Advanced thermal breaks and multi-chamber profiles drastically cut heat loss." },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ icon: 'shield', title: "Extreme Durability", desc: "Resists corrosion, rust, and warping, enduring harsh weather longer than wood or PVC." },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ icon: 'lock', title: "Structural Strength", desc: "Supports massive glass panes and integrates advanced multi-point locking security." },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ icon: 'leaf', title: "100% Recyclable", desc: "The material is infinitely recyclable using minimal energy, promoting sustainability." },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ icon: 'droplets', title: "Zero Maintenance", desc: "Requires no painting, staining, or sealing—just simple soap and water cleaning." },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const summaryHTML = benefits.map((b, i) =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-start space-x-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex-shrink-0 pt-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i data-lucide="${b.icon}" data-size="24" class="text-stone-400"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4 class="text-lg font-serif text-white mb-1"&gt;${b.title}&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-stone-400"&gt;${b.desc}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`).join('');</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="min-h-screen bg-stone-950 animate-in fade-in slide-in-from-bottom-8 duration-500 pt-28 pb-20 px-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="max-w-4xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h1 class="text-4xl md:text-6xl font-serif text-white mb-8 leading-tight"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Why Choose &lt;span class="text-stone-400 italic"&gt;Aluminum?&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/h1&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="h-0.5 w-24 bg-white mb-12"&gt;&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="prose prose-invert max-w-none space-y-16 text-stone-300 font-light text-lg leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h2 class="text-3xl font-serif text-white mb-4"&gt;The Case for High-Performance Systems&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-xl leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>When specifying architectural fenestration, the material choice dictates longevity, efficiency, and aesthetics. Standard materials cannot compete with the &lt;strong&gt;superior thermal performance and uncompromising strength&lt;/strong&gt; of modern aluminum. Our systems are engineered to eliminate the drawbacks of traditional wood and PVC—offering maximum glass area, minimal maintenance, and a lifespan that ensures a true long-term investment.</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/sustain&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pt-16 border-t border-stone-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>${summaryHTML}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="pt-8 border-t border-stone-800 flex flex-col md:flex-row gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button onclick="scrollToSection('contact')" class="bg-white text-stone-950 px-8 py-4 uppercase tracking-widest text-xs font-bold hover:bg-stone-200 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>Discuss Your Project</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button onclick="goHome()" class="border border-stone-700 text-stone-400 px-8 py-4 uppercase tracking-widest text-xs font-bold hover:border-white hover:text-white transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>Return to Home</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- FLOATING UI LOGIC AND EVENT ATTACHMENTS ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderFloatingUI() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const whyAluminumBtn = document.getElementById('why-aluminum-btn');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (whyAluminumBtn) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Determine button classes based on state.buttonOverLight</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const lightClass = 'bg-stone-950 text-white border-stone-800 hover:bg-stone-800'.split(' '); // Split classes</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const darkClass = 'bg-white/10 border-white/20 text-white hover:bg-white hover:text-stone-950'.split(' '); // Split classes</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Base classes that are always present (rounded, shadow, etc.)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const baseClasses = ['fixed', 'bottom-8', 'left-8', 'z-40', 'backdrop-blur-md', 'border', 'px-8', 'py-4', 'rounded-full', 'shadow-2xl', 'transition-all', 'duration-300', 'flex', 'items-center', 'gap-3', 'group', 'animate-in', 'fade-in', 'slide-in-from-bottom-4'];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Remove existing color classes that might interfere</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const classesToRemove = ['bg-stone-950', 'text-white', 'border-stone-800', 'hover:bg-stone-800', 'bg-white/10', 'border-white/20', 'hover:bg-white', 'hover:text-stone-950', 'text-stone-950'];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Remove interfering classes</p>
+<p class="p1"><span class="Apple-converted-space">                </span>whyAluminumBtn.classList.remove(...classesToRemove);</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Add base classes (in case they were accidentally removed, though unlikely if structure is preserved)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>whyAluminumBtn.classList.add(...baseClasses);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Apply the context-sensitive classes</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const classesToAdd = state.buttonOverLight ? lightClass : darkClass;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>whyAluminumBtn.classList.add(...classesToAdd);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Re-attach listener</p>
+<p class="p1"><span class="Apple-converted-space">                </span>whyAluminumBtn.onclick = navigateToInfoPage;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderConcierge();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderConcierge() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Simplistic toggle for this pure JS implementation</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const container = document.getElementById('concierge-chat-container');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!container) return;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const chatToggleClass = state.showConcierge ? 'block' : 'hidden';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const chatButtonIcon = state.showConcierge ? 'x' : 'message-square';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>container.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>onclick="updateState({ showConcierge: ${!state.showConcierge} })"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>class="fixed bottom-8 right-8 z-50 bg-white text-stone-950 p-4 rounded-full shadow-2xl hover:bg-stone-200 transition-all duration-300 group animate-in fade-in slide-in-from-bottom-4 ${state.showConcierge ? 'hidden' : 'block'}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i data-lucide="message-square" data-size="24"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="absolute right-0 top-0 flex h-3 w-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-stone-400 opacity-75"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="fixed bottom-8 right-8 z-50 w-80 md:w-96 bg-stone-900 border border-stone-700 shadow-2xl flex flex-col rounded-lg overflow-hidden ${chatToggleClass}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-stone-950 p-4 border-b border-stone-800 flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="w-10 h-10 bg-stone-800 rounded-full flex items-center justify-center text-white border border-stone-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i data-lucide="user" data-size="20"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h4 class="text-white font-serif text-sm"&gt;Dardha Concierge&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-stone-500 text-[10px] uppercase tracking-widest"&gt;Online Now&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="updateState({ showConcierge: false })" class="text-stone-500 hover:text-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i data-lucide="x" data-size="18"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="h-80 overflow-y-auto p-4 space-y-4 bg-stone-900/95"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex justify-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="max-w-[85%] p-3 text-sm leading-relaxed bg-stone-800 text-stone-200 rounded-r-lg rounded-tl-lg border border-stone-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>Welcome to Dardha Group. I am your digital concierge. How may I assist you with your project today?</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="p-4 bg-stone-950 border-t border-stone-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs text-stone-500 mb-3 uppercase tracking-widest"&gt;Suggested Actions (Simulated)&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="scrollToSection('contact')" class="w-full text-left text-xs text-white p-2 hover:bg-stone-800 border border-stone-800 transition-colors flex justify-between group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>Request a Quote<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="scrollToSection('collection')" class="w-full text-left text-xs text-white p-2 hover:bg-stone-800 border border-stone-800 transition-colors flex justify-between group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>View Products<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="scrollToSection('warranty')" class="w-full text-left text-xs text-white p-2 hover:bg-stone-800 border border-stone-800 transition-colors flex justify-between group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>Warranty Information<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function attachEventListeners() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Attach event listener for the contact form to handle submission via mailto</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const contactForm = document.getElementById('contact-form');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (contactForm) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>contactForm.onsubmit = function(e) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const formData = new FormData(e.target);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const data = Object.fromEntries(formData.entries());</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const subject = `New Project Inquiry: ${data.name || 'Anonymous'}`;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const body = `Name: ${data.name || 'N/A'}\nEmail: ${data.email || 'N/A'}\nLocation: ${data.location || 'N/A'}\n\nMessage:\n${data.message || 'N/A'}`;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>window.location.href = `mailto:xhovano@dardhagroup.com?subject=${encodeURIComponent(subject)}&amp;body=${encodeURIComponent(body)}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Optionally reset form after opening mail client</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>e.target.reset();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- SCROLL / INTERSECTION OBSERVER LOGIC ---</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function handleScroll() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const scrollY = window.scrollY;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const isScrolled = scrollY &gt; 50;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (isScrolled !== state.isScrolled) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>updateState({ isScrolled }, true);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('navigation-bar').innerHTML = getNavigationHTML();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Section tracking and floating button color logic</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const sections = ['home', 'collection', 'services', 'warranty', 'contact'];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let currentSection = 'home';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const viewportMiddle = scrollY + (window.innerHeight / 2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const buttonPosition = scrollY + window.innerHeight - 80;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (const sectionId of sections) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const element = document.getElementById(sectionId);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (element) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const { offsetTop, offsetHeight } = element;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Nav Active State Logic</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (viewportMiddle &gt;= offsetTop &amp;&amp; viewportMiddle &lt; offsetTop + offsetHeight) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>currentSection = sectionId;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Button Color Logic (Check if over the white 'warranty' section)</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (sectionId === 'warranty') {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const newButtonOverLight = buttonPosition &gt;= offsetTop &amp;&amp; buttonPosition &lt; offsetTop + offsetHeight;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>if (newButtonOverLight !== state.buttonOverLight) {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>state.buttonOverLight = newButtonOverLight;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>renderFloatingUI();</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (currentSection !== state.activeSection) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.activeSection = currentSection;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('navigation-bar').innerHTML = getNavigationHTML();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- INITIALIZATION ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.onload = function() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderApp();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Attach scroll handler only after initial render</p>
+<p class="p1"><span class="Apple-converted-space">            </span>window.addEventListener('scroll', handleScroll);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>handleScroll(); // Initial call to set states</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
